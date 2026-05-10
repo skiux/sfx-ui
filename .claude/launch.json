@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "sfx-ui",
+      "runtimeExecutable": "/Users/enin/.nvm/versions/node/v24.15.0/bin/node",
+      "runtimeArgs": ["node_modules/.bin/vite", "--port", "5173"],
+      "port": 5173
+    }
+  ]
+}
