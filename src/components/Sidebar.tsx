@@ -30,7 +30,9 @@ export default function Sidebar({ currentPath, onNavigate, onClose, refreshKey }
       const data = await listDir(node.path)
       const children = (data.dirs || []).map((d: DirEntry) => {
         const childPath = node.path === '/' ? `/${d.href}` : `${node.path}${d.href}`
-        return buildNode(d.name || d.href.replace(/\/$/, ''), childPath)
+        const name = d.name || d.href.replace(/\/$/, '')
+        const displayName = (() => { try { return decodeURIComponent(name) } catch { return name } })()
+        return buildNode(displayName, childPath)
       })
       node.children = children
       node.loaded = true

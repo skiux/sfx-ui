@@ -6,7 +6,7 @@ interface Props {
 }
 
 export default function Breadcrumb({ path, onNavigate }: Props) {
-  const parts = path.split('/').filter(Boolean)
+  const parts = path.split('/').filter(Boolean).map(p => { try { return decodeURIComponent(p) } catch { return p } })
 
   function buildPath(idx: number) {
     return '/' + parts.slice(0, idx + 1).join('/') + '/'

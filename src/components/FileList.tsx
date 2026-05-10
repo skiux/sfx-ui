@@ -22,6 +22,10 @@ interface Props {
   viewMode: 'list' | 'grid'
 }
 
+function decodeName(raw: string): string {
+  try { return decodeURIComponent(raw) } catch { return raw }
+}
+
 function formatSize(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`
@@ -203,14 +207,14 @@ export default function FileList({
             {dirs.map(d => {
               const itemPath = path === '/' ? `/${d.href}` : `${path}${d.href}`
               return (
-                <ItemRow key={d.href} name={d.name || d.href.replace(/\/$/, '')}
+                <ItemRow key={d.href} name={decodeName(d.name || d.href.replace(/\/$/, ''))}
                   itemPath={itemPath} isDir={true} ts={d.ts} href={d.href} />
               )
             })}
             {files.map(f => {
               const itemPath = path === '/' ? `/${f.href}` : `${path}${f.href}`
               return (
-                <ItemRow key={f.href} name={f.name || f.href}
+                <ItemRow key={f.href} name={decodeName(f.name || f.href)}
                   itemPath={itemPath} isDir={false} size={f.sz} ts={f.ts} href={f.href} />
               )
             })}
@@ -220,14 +224,14 @@ export default function FileList({
             {dirs.map(d => {
               const itemPath = path === '/' ? `/${d.href}` : `${path}${d.href}`
               return (
-                <GridCard key={d.href} name={d.name || d.href.replace(/\/$/, '')}
+                <GridCard key={d.href} name={decodeName(d.name || d.href.replace(/\/$/, ''))}
                   itemPath={itemPath} isDir={true} ts={d.ts} href={d.href} />
               )
             })}
             {files.map(f => {
               const itemPath = path === '/' ? `/${f.href}` : `${path}${f.href}`
               return (
-                <GridCard key={f.href} name={f.name || f.href}
+                <GridCard key={f.href} name={decodeName(f.name || f.href)}
                   itemPath={itemPath} isDir={false} size={f.sz} ts={f.ts} href={f.href} />
               )
             })}
